@@ -61,3 +61,7 @@ Auf dem Standard-Branch baut die CI zusätzlich ein signiertes App-Bundle
 angelegt sind: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Anleitung:
 [`project-docs/RELEASE.md`](project-docs/RELEASE.md).
+
+Store-Eintrag (Texte, Datensicherheit, Berechtigungen):
+[`store/android/`](store/android/README.md). Website und
+Datenschutzerklärung für GitHub Pages: [`docs/`](docs/datenschutz/index.html).

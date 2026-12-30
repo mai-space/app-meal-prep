@@ -1,0 +1,1 @@
+First release: family profiles with intolerances and allergies, recipe book with cooking mode, family weekly plan, shopping list with store mode and voice input, widgets, encrypted backup. Optional: sync via your own family server and AI weekly plan.

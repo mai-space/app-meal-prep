@@ -1,12 +1,12 @@
 name: Idee vorschlagen
-description: Wunsch für eine neue Funktion oder Verbesserung in „Haushalt“.
+description: Wunsch für eine neue Funktion oder Verbesserung in „Meal Prep“.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
         Schön, dass du eine Idee hast! **Issues sind öffentlich**, bitte keine persönlichen Daten eintragen,
-        insbesondere keine persönliche Daten (Adressen, Namen von Mitbewohnern, den Einladungs-QR-Code). English is welcome, too.
+        insbesondere keine Namen, Allergien oder Gesundheitsangaben von Familienmitgliedern und nicht den Einladungs-QR-Code. English is welcome, too.
   - type: textarea
     id: problem
     attributes:

@@ -1,12 +1,12 @@
 name: Fehler melden
-description: Etwas in „Haushalt“ funktioniert nicht wie erwartet.
+description: Etwas in „Meal Prep“ funktioniert nicht wie erwartet.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
         Danke, dass du dir die Zeit nimmst! Bitte beachte:
-        **Issues sind öffentlich.** Trage keine persönlichen Daten ein, insbesondere keine persönliche Daten (Adressen, Namen von Mitbewohnern, den Einladungs-QR-Code).
+        **Issues sind öffentlich.** Trage keine persönlichen Daten ein, insbesondere keine Namen, Allergien oder Gesundheitsangaben von Familienmitgliedern und nicht den Einladungs-QR-Code.
         Screenshots nur mit erfundenen Beispieleinträgen, Sicherungsdateien niemals anhängen.
         English is welcome, too.
   - type: textarea
@@ -41,8 +41,8 @@ body:
       options:
         - App auf dem Handy
         - Widget auf dem Startbildschirm
-        - Uhr (Wear OS)
-        - Benachrichtigung
+        - Familienserver / Abgleich
+        - KI-Wochenplan
         - Sicherung / Export / Import
     validations:
       required: false
@@ -50,7 +50,7 @@ body:
     id: version
     attributes:
       label: App-Version
-      description: Steht in Android unter Einstellungen → Apps → Haushalt.
+      description: Steht in Android unter Einstellungen → Apps → Meal Prep.
       placeholder: z. B. 1.0.0
     validations:
       required: false
@@ -66,5 +66,5 @@ body:
     attributes:
       label: Datenschutz
       options:
-        - label: Ich habe keine persönlichen Daten (z. B. persönliche Daten (Adressen, Namen von Mitbewohnern, den Einladungs-QR-Code)) in diese Meldung geschrieben oder angehängt.
+        - label: Ich habe keine persönlichen Daten (z. B. Namen, Allergien, den Einladungs-QR-Code) in diese Meldung geschrieben oder angehängt.
           required: true

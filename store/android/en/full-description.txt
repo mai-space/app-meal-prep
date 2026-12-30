@@ -1,0 +1,49 @@
+Meal Prep plans meals for the whole family – matched to everyone eating along. Enter once who can’t tolerate, doesn’t eat or doesn’t like what; then the weekly plan and shopping list come together for everyone. Local first, no mandatory account, no ads.
+
+FAMILY & PROFILES
+• A profile for each person – adults, children, even without their own phone
+• Intolerances such as lactose, fructose, histamine or gluten (coeliac disease)
+• Allergies: the 14 major EU allergens
+• Diet: omnivore, pescatarian, vegetarian or vegan – plus dislikes (“mushrooms”)
+• The profiles are shared between the Mai apps
+
+RECIPE BOOK
+• Add your own recipes or simply paste a recipe text – ingredients and steps are recognised
+• Scale servings, tips and collections
+• Cooking mode with large steps, timers and a screen that stays on
+• Every ingredient is checked for allergens and diet; hints can be corrected per recipe
+
+FAMILY PLAN
+• Suggestions for the week that suit everyone eating along – no allergy or diet conflicts, with variety
+• Who’s eating? Choose when planning – also when someone is away
+• Conflicts in the plan are shown with a swap idea (e.g. lactose-free milk)
+
+SHOPPING LIST
+• One list for everyone, sorted by department automatically
+• Store mode: learns the aisle order of your supermarket
+• Voice input: “two litres of milk and bread” becomes two items
+• Add the week’s ingredients with one tap
+
+WIDGETS
+Home screen widgets for the shopping list and meal plan – freely resizable, tick off directly.
+
+TOGETHER VIA YOUR OWN SERVER
+Optionally through your self-hosted family server (Mai Hub): profiles, recipes, plan and list sync across all devices – end-to-end encrypted with keys that live only on your devices. The server sees no content.
+
+AI – ONLY IF YOU WANT IT
+With a family server you can have your own language model suggest a weekly plan (default: Gemma 4). Off by default; short codes are sent instead of names, and every suggestion is checked again on the device against all profiles. Everything also works without AI.
+
+BACKUP
+Create a password-encrypted backup file and restore it on a new phone. The family server sign-in is never part of the backup.
+
+PRIVACY
+• All data stays on your devices or encrypted on your server
+• The database on the device is encrypted
+• No ads, no analytics, no account with us
+• Camera only to scan the invitation QR code, microphone only for voice input
+
+Allergen detection is an aid, not a guarantee – if allergies are involved, always check the ingredient list on the packaging.
+
+Chores, laundry and bin days live in the “Haushalt” app.
+
+The app speaks German and English, following the system language.

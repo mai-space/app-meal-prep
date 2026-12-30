@@ -1,0 +1,1 @@
+Erste Version: Familienprofile mit Unverträglichkeiten und Allergien, Rezeptbuch mit Kochmodus, Familien-Wochenplan, Einkaufsliste mit Ladenmodus und Spracheingabe, Widgets, verschlüsselte Sicherung. Optional: Abgleich über euren eigenen Familienserver und KI-Wochenplan.

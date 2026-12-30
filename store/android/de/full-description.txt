@@ -1,0 +1,49 @@
+Meal Prep plant das Essen für die ganze Familie – passend zu allen, die mitessen. Einmal hinterlegen, wer was nicht verträgt, nicht isst oder nicht mag; danach entstehen Wochenplan und Einkaufsliste gesammelt für alle. Lokal zuerst, ohne Pflicht-Konto, ohne Werbung.
+
+FAMILIE & PROFILE
+• Ein Profil für jede Person – Erwachsene, Kinder, auch ohne eigenes Handy
+• Unverträglichkeiten wie Laktose, Fruktose, Histamin oder Gluten (Zöliakie)
+• Allergien: die 14 EU-Hauptallergene
+• Ernährungsform: alles, pescetarisch, vegetarisch oder vegan – plus Abneigungen („Pilze“)
+• Die Profile teilen sich die Mai-Apps untereinander
+
+REZEPTBUCH
+• Eigene Rezepte erfassen oder einen Rezepttext einfach einfügen – Zutaten und Schritte werden erkannt
+• Portionen umrechnen, Tipps und Sammlungen
+• Kochmodus mit großen Schritten, Timern und Bildschirm, der an bleibt
+• Jede Zutat wird auf Allergene und Ernährungsform geprüft; Hinweise lassen sich je Rezept korrigieren
+
+FAMILIENPLAN
+• Vorschläge für die Woche, die für alle passen, die mitessen – ohne Allergie- oder Ernährungskonflikte, mit Abwechslung
+• Wer isst mit? Beim Planen wählbar – etwa wenn jemand nicht da ist
+• Konflikte im Plan werden angezeigt, mit Austauschidee (z. B. laktosefreie Milch)
+
+EINKAUFSLISTE
+• Eine Liste für alle, automatisch nach Abteilungen sortiert
+• Ladenmodus: lernt die Gang-Reihenfolge eures Supermarkts
+• Spracheingabe: „zwei Liter Milch und Brot“ – wird zu zwei Einträgen
+• Zutaten der Woche mit einem Tipp auf die Liste
+
+WIDGETS
+Homescreen-Widgets für Einkaufsliste und Essensplan – frei skalierbar, direkt abhaken.
+
+GEMEINSAM ÜBER EUREN EIGENEN SERVER
+Optional über euren selbst gehosteten Familienserver (Mai Hub): Profile, Rezepte, Plan und Liste gleichen sich auf allen Geräten ab – Ende-zu-Ende-verschlüsselt mit Schlüsseln, die nur auf euren Geräten liegen. Der Server sieht keine Inhalte.
+
+KI – NUR WENN IHR WOLLT
+Mit Familienserver lässt sich ein Wochenplan von eurem eigenen Sprachmodell vorschlagen lassen (Standard: Gemma 4). Standardmäßig aus; gesendet werden Kürzel statt Namen, und jeder Vorschlag wird auf dem Gerät noch einmal gegen alle Profile geprüft. Alles funktioniert auch ohne KI.
+
+SICHERUNG
+Eine mit Passwort verschlüsselte Sicherungsdatei erstellen und auf einem neuen Handy wiederherstellen. Die Anmeldung am Familienserver steckt nie in der Sicherung.
+
+DATENSCHUTZ
+• Alle Daten bleiben auf euren Geräten bzw. verschlüsselt auf eurem Server
+• Die Datenbank auf dem Gerät ist verschlüsselt
+• Keine Werbung, keine Analyse-Dienste, kein Konto bei uns
+• Kamera nur zum Scannen des Einladungs-QR-Codes, Mikrofon nur für die Spracheingabe
+
+Die Allergen-Erkennung ist eine Hilfe, keine Garantie – bei Allergien bitte immer die Zutatenliste auf der Verpackung prüfen.
+
+Aufgaben, Wäsche und Müllkalender gibt es in der App „Haushalt“.
+
+Die App spricht Deutsch und Englisch, passend zur Systemsprache.
