@@ -1,0 +1,123 @@
+{
+  "hubTitle": "Family server",
+  "hubIntro": "Optional: through your own Mai Hub the family shares profiles, recipes, weekly plan and shopping list — end-to-end encrypted.",
+  "hubConnect": "Connect",
+  "hubNotConnected": "Not connected — everything stays on this device",
+  "hubConnectedAs": "Connected as {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubFamily": "Family: {name}",
+  "@hubFamily": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNoFamily": "No family yet",
+  "hubCreateFamily": "Create family",
+  "hubFamilyName": "Family name",
+  "hubInvite": "Invite family member",
+  "hubInviteIntro": "On the other phone open Meal Prep → Family → Family server → “Scan invite”. The code is valid once, for 72 hours.",
+  "hubSecurityCode": "Security code: {code}",
+  "@hubSecurityCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSecurityCodeHint": "Compare the code out loud — so nobody can get in between.",
+  "hubLinkApp": "Connect another Mai app",
+  "hubLinkAppIntro": "In the other Mai app (or on another device) choose “Existing account” and scan this code. Valid for a short time.",
+  "hubRecovery": "Recovery key",
+  "hubRecoveryIntro": "Write it down or print it. Without it your shared data is gone if all devices are lost.",
+  "hubSyncNow": "Sync now",
+  "hubSyncing": "Syncing …",
+  "hubLastSync": "Last synced: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Not synced yet",
+  "hubWaitingForKeys": "Waiting for a family member to grant access (happens automatically when their app syncs).",
+  "hubError": "Sync failed: {error}",
+  "@hubError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubIdentityChanged": "Warning: a family member’s security code changed. Sync paused.",
+  "hubDisconnect": "Disconnect",
+  "hubDisconnectConfirm": "This device will stop syncing. All data stays here.",
+  "hubServer": "Server address",
+  "hubServerHint": "e.g. https://hub.family.example",
+  "hubHandle": "User name",
+  "hubHandleHint": "lower case, e.g. alex",
+  "hubScanInvite": "Scan invite",
+  "hubModeInvite": "With invite",
+  "hubModeSetup": "New server",
+  "hubModeLink": "Existing account",
+  "hubModeRecover": "Recover",
+  "hubSetupCode": "Setup code",
+  "hubSetupCodeHint": "Printed in the server log on first start",
+  "hubLinkCode": "Pairing link (maihub:1/link…)",
+  "hubInviteCode": "Invite link (maihub:1/invite…)",
+  "hubRecoveryKey": "Recovery key",
+  "hubScan": "Scan QR code",
+  "hubScanHint": "Invite or pairing link from the other device",
+  "hubCheck": "Check server",
+  "hubCheckOk": "Server reachable (Mai Hub {version})",
+  "@hubCheckOk": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hubCheckFailed": "Server not reachable or not a Mai Hub",
+  "hubConnected": "Connected",
+  "hubFailed": "Connecting failed: {error}",
+  "@hubFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInviteFrom": "Invite to the family “{name}”",
+  "@hubInviteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNetworkNote": "The app only connects to the address entered here.",
+  "aiTitle": "AI suggestions",
+  "aiSwitch": "AI via the family server",
+  "aiSwitchHint": "Weekly plan and new recipe ideas from your own language model (default: Gemma 4). Everything also works without AI.",
+  "aiNeedsServer": "Needs a connected family server with AI.",
+  "aiNotAllowed": "AI is off on the server or not enabled for Meal Prep.",
+  "aiReady": "Ready ({model})",
+  "@aiReady": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConsentTitle": "Request to your server",
+  "aiConsentText": "For the suggestion, people’s short codes, their intolerances/allergies, diet, dislikes and your recipe titles are sent in plain text to your family server. Names are not sent, and the server stores none of it.",
+  "aiConsentOk": "Got it"
+}

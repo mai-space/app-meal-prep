@@ -1,0 +1,684 @@
+{
+  "@@locale": "de",
+  "backupTitle": "Sicherung",
+  "backupIntro": "Alle Listen, Rezepte und Einstellungen verschlüsselt in einer Datei — für ein neues Handy oder zur Vorsorge. Ohne Passwort ist sie nicht lesbar.",
+  "backupCreate": "Sichern",
+  "backupRestore": "Wiederherstellen",
+  "backupCreated": "Sicherung erstellt",
+  "backupFailed": "Das hat leider nicht geklappt.",
+  "backupPassphrase": "Passwort",
+  "backupPassphraseCreateHint": "Wähle ein Passwort für die Sicherung. Ohne dieses Passwort lässt sie sich nicht wiederherstellen — gut merken!",
+  "backupPassphraseRestoreHint": "Passwort der Sicherung",
+  "backupPassphraseRepeat": "Passwort wiederholen",
+  "backupPassphraseMismatch": "Die Passwörter stimmen nicht überein",
+  "backupPassphraseTooShort": "Mindestens 8 Zeichen",
+  "backupPick": "Sicherung auswählen",
+  "backupReplace": "Ersetzen",
+  "backupRestoreConfirmTitle": "Alle Daten ersetzen?",
+  "backupRestoreConfirmText": "Einkaufsliste, Rezepte und Einstellungen auf diesem Gerät werden durch die Sicherung ersetzt. Mit Familienserver gleicht sich das Gerät danach wieder ab — neuere Änderungen der anderen bleiben erhalten.",
+  "backupRestored": "Sicherung vom {date} wiederhergestellt",
+  "@backupRestored": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupShareSubject": "Meal Prep-Sicherung",
+  "backupTooNew": "Diese Sicherung stammt aus einer neueren App-Version. Bitte aktualisiere die App.",
+  "backupUnsupported": "Sicherungen sind hier nicht verfügbar.",
+  "backupWrongApp": "Das ist keine Sicherung der Meal Prep-App.",
+  "backupContinue": "Weiter",
+  "onboardingRestore": "Ich habe eine Sicherung",
+  "depProduce": "Obst & Gemüse",
+  "depBakery": "Brot & Backwaren",
+  "depDairy": "Kühlregal",
+  "depMeat": "Fleisch & Wurst",
+  "depFish": "Fisch",
+  "depFrozen": "Tiefkühl",
+  "depPasta": "Nudeln, Reis & Getreide",
+  "depCanned": "Konserven & Fertiges",
+  "depBaking": "Backen",
+  "depSpices": "Gewürze, Öl & Saucen",
+  "depBreakfast": "Frühstück, Kaffee & Tee",
+  "depSweets": "Süßes & Snacks",
+  "depDrinks": "Getränke",
+  "depDrugstore": "Drogerie & Hygiene",
+  "depHousehold": "Haushalt & Putzmittel",
+  "depBaby": "Baby",
+  "depPet": "Tier",
+  "depOther": "Sonstiges",
+  "areaGeneral": "Ganze Wohnung",
+  "areaKitchen": "Küche",
+  "areaBath": "Bad",
+  "areaLiving": "Wohnzimmer",
+  "areaBedroom": "Schlafzimmer",
+  "areaLaundry": "Wäsche",
+  "areaOutside": "Draußen",
+  "tplVacuum": "Staubsaugen",
+  "tplMop": "Boden wischen",
+  "tplDust": "Staub wischen",
+  "tplTrash": "Mülleimer leeren",
+  "tplDishwasher": "Spülmaschine ausräumen",
+  "tplFridge": "Kühlschrank auswischen",
+  "tplStove": "Herd & Ofen reinigen",
+  "tplBathroom": "Bad putzen",
+  "tplTowels": "Handtücher wechseln",
+  "tplDrain": "Abfluss reinigen",
+  "tplBedding": "Bettwäsche wechseln",
+  "tplLaundry": "Wäsche waschen",
+  "tplPlants": "Pflanzen gießen",
+  "tplGlass": "Altglas wegbringen",
+  "tplWindows": "Fenster putzen",
+  "wasteResidual": "Restmüll",
+  "wasteOrganic": "Bio",
+  "wastePaper": "Papier",
+  "wastePackaging": "Gelber Sack",
+  "wasteGlass": "Glas",
+  "wasteOther": "Sonstiges",
+  "appTitle": "Meal Prep",
+  "commonAdd": "Hinzufügen",
+  "commonCancel": "Abbrechen",
+  "commonDelete": "Löschen",
+  "commonEdit": "Bearbeiten",
+  "commonNext": "Weiter",
+  "commonRename": "Umbenennen",
+  "commonSave": "Speichern",
+  "commonUndo": "Rückgängig",
+  "tabToday": "Heute",
+  "tabShopping": "Einkauf",
+  "tabKitchen": "Rezepte",
+  "commonRetry": "Erneut versuchen",
+  "commonUnderstood": "Verstanden",
+  "keyUnavailableTitle": "Daten gerade nicht lesbar",
+  "keyUnavailableText": "Der Schlüssel deiner verschlüsselten Daten ist gerade nicht erreichbar. Deine Daten sind sicher — versuch es gleich noch einmal oder starte das Gerät neu.",
+  "unreadableTitle": "Alte Daten nicht lesbar",
+  "unreadableText": "Deine bisherigen Daten ließen sich auf diesem Gerät nicht mehr entschlüsseln und wurden beiseitegelegt. Teilst du den Haushalt mit anderen Geräten, kommen die gemeinsamen Listen beim nächsten Abgleich zurück.",
+  "tabPlan": "Plan",
+  "tabRecipes": "Rezepte",
+  "tabFamily": "Familie",
+  "commonClose": "Schließen",
+  "commonCopy": "Kopieren",
+  "commonCopied": "Kopiert",
+  "commonShare": "Teilen",
+  "familyTitle": "Familie",
+  "familyProfiles": "Profile",
+  "familyProfilesHint": "Für jede Person: Unverträglichkeiten, Allergien und was sie nicht mag. Plan und Einkaufsliste richten sich danach.",
+  "memberMe": "{name} (ich)",
+  "@memberMe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberAdd": "Person hinzufügen",
+  "memberAddHint": "Auch ohne eigenes Handy, z. B. Kinder",
+  "memberRemove": "Profil entfernen",
+  "profileTitle": "Profil",
+  "profileName": "Name",
+  "profileKind": "Art",
+  "profileKindAdult": "Erwachsen",
+  "profileKindChild": "Kind",
+  "profileKindPet": "Haustier",
+  "profileEatsWithFamily": "Isst normalerweise mit",
+  "profileEatsWithFamilyHint": "Wird beim Planen automatisch berücksichtigt",
+  "dietTitle": "Ernährung",
+  "dietKind": "Ernährungsform",
+  "dietOmnivore": "Alles",
+  "dietPescatarian": "Pescetarisch",
+  "dietVegetarian": "Vegetarisch",
+  "dietVegan": "Vegan",
+  "dietIntolerances": "Unverträglichkeiten",
+  "dietAllergies": "Allergien",
+  "dietAllergiesHint": "Allergene kommen nie in den Plan — auch nicht als Vorschlag der KI.",
+  "dietDislikes": "Mag nicht",
+  "dietDislikesHint": "Eine Zutat pro Zeile, z. B. Koriander",
+  "dietNotes": "Notizen",
+  "dietNone": "Keine Einschränkungen",
+  "allergenGluten": "Gluten",
+  "allergenLactose": "Laktose",
+  "allergenFructose": "Fruktose",
+  "allergenHistamine": "Histamin",
+  "allergenSorbitol": "Sorbit",
+  "allergenPeanut": "Erdnuss",
+  "allergenTreeNut": "Schalenfrüchte (Nüsse)",
+  "allergenEgg": "Ei",
+  "allergenFish": "Fisch",
+  "allergenShellfish": "Krebstiere",
+  "allergenSoy": "Soja",
+  "allergenSesame": "Sesam",
+  "allergenCelery": "Sellerie",
+  "allergenMustard": "Senf",
+  "allergenLupin": "Lupine",
+  "allergenSulphite": "Sulfite",
+  "allergenMollusc": "Weichtiere",
+  "onboardingWelcome": "Essen für die ganze Familie",
+  "onboardingIntro": "Rezepte, Wochenplan und Einkaufsliste — passend zu allen Unverträglichkeiten. Alles bleibt auf deinem Gerät, teilen geht optional über euren eigenen Server.",
+  "onboardingName": "Wie heißt du?",
+  "onboardingStart": "Los geht’s",
+  "onboardingJoin": "Mit Familienserver verbinden",
+  "onboardingJoinHint": "Ihr habt einen eigenen Mai Hub? Dann einfach die Einladung scannen — Profile, Rezepte und Liste kommen von selbst.",
+  "onboardingStores": "Wo kauft ihr ein?",
+  "onboardingStoresHint": "Artikel lassen sich einem Laden zuordnen; im Laden siehst du sie in Gang-Reihenfolge.",
+  "onboardingStoresMore": "Weitere Läden kannst du später hinzufügen.",
+  "onboardingDiet": "Und du?",
+  "onboardingDietHint": "Was verträgst du nicht, was isst du nicht? Weitere Personen legst du danach unter „Familie“ an.",
+  "onboardingFinish": "Fertig",
+  "familyStores": "Läden",
+  "familyAbout": "Über die App",
+  "familyPrivacy": "Alle Daten liegen verschlüsselt auf diesem Gerät. Kein Konto bei uns, keine Werbung, keine Analyse. Mit einem eigenen Familienserver (Mai Hub) wird Ende-zu-Ende verschlüsselt geteilt — der Server sieht nur Chiffrat. Nur KI-Anfragen gehen auf ausdrücklichen Wunsch im Klartext an euren Server und werden dort nicht gespeichert.",
+  "hubTitle": "Familienserver",
+  "hubIntro": "Optional: Über euren eigenen Mai Hub teilt die Familie Profile, Rezepte, Wochenplan und Einkaufsliste — Ende-zu-Ende verschlüsselt.",
+  "hubConnect": "Verbinden",
+  "hubNotConnected": "Nicht verbunden — alles bleibt auf diesem Gerät",
+  "hubConnectedAs": "Verbunden als {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubFamily": "Familie: {name}",
+  "@hubFamily": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNoFamily": "Noch keine Familie",
+  "hubCreateFamily": "Familie anlegen",
+  "hubFamilyName": "Name der Familie",
+  "hubInvite": "Familienmitglied einladen",
+  "hubInviteIntro": "Auf dem anderen Handy Meal Prep öffnen → Familie → Familienserver → „Einladung scannen“. Der Code gilt 72 Stunden und einmal.",
+  "hubSecurityCode": "Sicherheitscode: {code}",
+  "@hubSecurityCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSecurityCodeHint": "Vergleicht den Code laut — so kann sich niemand dazwischenschalten.",
+  "hubLinkApp": "Andere Mai-App verbinden",
+  "hubLinkAppIntro": "In der anderen Mai-App (oder auf einem weiteren Gerät) „Mit bestehendem Konto“ wählen und diesen Code scannen. Gültig für kurze Zeit.",
+  "hubRecovery": "Wiederherstellungsschlüssel",
+  "hubRecoveryIntro": "Schreib ihn auf oder drucke ihn aus. Ohne ihn sind eure geteilten Daten weg, wenn alle Geräte verloren gehen.",
+  "hubSyncNow": "Jetzt abgleichen",
+  "hubSyncing": "Gleiche ab …",
+  "hubLastSync": "Zuletzt abgeglichen: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Noch nicht abgeglichen",
+  "hubWaitingForKeys": "Warte auf Freigabe durch ein Familienmitglied (passiert automatisch, sobald dessen App abgleicht).",
+  "hubError": "Abgleich fehlgeschlagen: {error}",
+  "@hubError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubIdentityChanged": "Achtung: Der Sicherheitscode eines Familienmitglieds hat sich geändert. Abgleich angehalten.",
+  "hubDisconnect": "Verbindung trennen",
+  "hubDisconnectConfirm": "Dieses Gerät gleicht danach nicht mehr ab. Alle Daten bleiben hier erhalten.",
+  "hubServer": "Server-Adresse",
+  "hubServerHint": "z. B. https://hub.familie.example",
+  "hubHandle": "Benutzername",
+  "hubHandleHint": "Kleinbuchstaben, z. B. alex",
+  "hubScanInvite": "Einladung scannen",
+  "hubModeInvite": "Mit Einladung",
+  "hubModeSetup": "Neuer Server",
+  "hubModeLink": "Bestehendes Konto",
+  "hubModeRecover": "Wiederherstellen",
+  "hubSetupCode": "Einrichtungscode",
+  "hubSetupCodeHint": "Steht beim ersten Start im Log des Servers",
+  "hubLinkCode": "Kopplungs-Link (maihub:1/link…)",
+  "hubInviteCode": "Einladungs-Link (maihub:1/invite…)",
+  "hubRecoveryKey": "Wiederherstellungsschlüssel",
+  "hubScan": "QR-Code scannen",
+  "hubScanHint": "Einladung oder Kopplungs-Link vom anderen Gerät",
+  "hubCheck": "Server prüfen",
+  "hubCheckOk": "Server erreichbar (Mai Hub {version})",
+  "@hubCheckOk": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hubCheckFailed": "Server nicht erreichbar oder kein Mai Hub",
+  "hubConnected": "Verbunden",
+  "hubFailed": "Verbinden fehlgeschlagen: {error}",
+  "@hubFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInviteFrom": "Einladung in die Familie „{name}“",
+  "@hubInviteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNetworkNote": "Die App verbindet sich nur mit der hier eingetragenen Adresse.",
+  "aiTitle": "KI-Vorschläge",
+  "aiSwitch": "KI über den Familienserver",
+  "aiSwitchHint": "Wochenplan und neue Rezeptideen von eurem eigenen Sprachmodell (Standard: Gemma 4). Alles geht auch ohne KI.",
+  "aiNeedsServer": "Braucht einen verbundenen Familienserver mit KI.",
+  "aiNotAllowed": "Auf dem Server ist KI aus oder für Meal Prep nicht freigegeben.",
+  "aiReady": "Bereit ({model})",
+  "@aiReady": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConsentTitle": "Anfrage an euren Server",
+  "aiConsentText": "Für den Vorschlag gehen Kürzel der Personen, ihre Unverträglichkeiten/Allergien, Ernährungsform, Abneigungen und eure Rezepttitel im Klartext an euren Familienserver. Namen werden nicht gesendet, und der Server speichert nichts davon.",
+  "aiConsentOk": "Verstanden",
+  "kitchenRecipes": "Rezepte",
+  "kitchenPlan": "Wochenplan",
+  "recipeAdd": "Rezept",
+  "recipeEdit": "Rezept bearbeiten",
+  "recipeAll": "Alle",
+  "recipeFavorites": "Lieblinge",
+  "recipeFavorite": "Liebling",
+  "recipeNewCollection": "Sammlung",
+  "recipeSearch": "Rezept oder Zutat suchen",
+  "recipeEmptyTitle": "Euer Rezeptbuch",
+  "recipeEmptyMessage": "Schreib eure Lieblingsrezepte auf — oder füge ein ganzes Rezept als Text ein. Familiengeschichten passen auch dazu.",
+  "recipeNoMatch": "Nichts gefunden",
+  "recipeServings": "{count, plural, =1{1 Portion} other{{count} Portionen}}",
+  "@recipeServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeServingsLabel": "Portionen",
+  "recipeMinutes": "{count} min",
+  "@recipeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipeTitle": "Name des Gerichts",
+  "recipeNeedsTitle": "Bitte gib dem Rezept einen Namen.",
+  "recipeIngredients": "Zutaten",
+  "recipeIngredientsHint": "Eine pro Zeile, in der Reihenfolge der Verwendung:\n200 g Mehl\n2 Eier\nFür die Soße:",
+  "recipeSteps": "Zubereitung",
+  "recipeStepsHint": "Schritte durch eine Leerzeile trennen. Zeiten wie „20 Minuten“ werden im Kochmodus zum Timer.",
+  "recipeMoreDetails": "Mehr Details (Zeiten, Tipps, Geschichte …)",
+  "recipePrep": "Vorbereiten",
+  "recipeCook": "Kochen",
+  "recipeRest": "Ruhen",
+  "recipeEasy": "Leicht",
+  "recipeMedium": "Mittel",
+  "recipeHard": "Anspruchsvoll",
+  "recipeTags": "Schlagworte",
+  "recipeTagsHint": "z. B. vegetarisch, Sommer, italienisch",
+  "recipeTips": "Tipps & Tricks",
+  "recipeStory": "Geschichte zum Rezept",
+  "recipeStoryHint": "Woran erinnert euch das Gericht? Von wem stammt es?",
+  "recipeSource": "Quelle",
+  "recipeSourceLabel": "Quelle: {name}",
+  "@recipeSourceLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipePasteTitle": "Ganzes Rezept einfügen",
+  "recipePasteHint": "Text einfügen — Zutaten und Zubereitung werden automatisch erkannt.",
+  "recipePasteApply": "Übernehmen",
+  "recipeGone": "Dieses Rezept gibt es nicht mehr.",
+  "recipeDeleted": "„{name}“ gelöscht",
+  "@recipeDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipePlan": "Im Wochenplan einplanen",
+  "recipeToList": "Einkaufen",
+  "recipeCookNow": "Kochen",
+  "recipeToListTitle": "Was fehlt euch?",
+  "recipeToListHint": "Abhaken, was ihr schon da habt. Gleiche Artikel auf der Liste werden zusammengeführt.",
+  "recipeToListConfirm": "{count, plural, =1{1 Zutat auf die Liste} other{{count} Zutaten auf die Liste}}",
+  "@recipeToListConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookStep": "Schritt",
+  "cookStepOf": "{a} / {b}",
+  "@cookStepOf": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "cookBack": "Zurück",
+  "cookNext": "Weiter",
+  "cookFinish": "Guten Appetit!",
+  "planAdd": "Gericht einplanen",
+  "planAdded": "„{name}“ eingeplant",
+  "@planAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planFreeText": "„{name}“ eintragen",
+  "@planFreeText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planPickHint": "Rezept suchen oder z. B. „Pizza bestellen“",
+  "planToday": "Heute",
+  "planWeekToList": "Zutaten der Woche einkaufen",
+  "planWeekSource": "Wochenplan",
+  "planNothingToBuy": "In dieser Woche sind keine Rezepte eingeplant.",
+  "todayMeal": "Heute gibt’s",
+  "todayShoppingEmpty": "Einkaufsliste ist leer",
+  "planFamily": "Familienplan",
+  "planFamilyHint": "Füllt freie Tage mit Rezepten, die für alle passen",
+  "planWithAi": "Mit KI planen",
+  "planEaters": "Wer isst mit?",
+  "planDays": "{count, plural, =1{1 freier Tag} other{{count} freie Tage}}",
+  "@planDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planReroll": "Neu würfeln",
+  "planApply": "Übernehmen",
+  "planApplied": "{count, plural, =1{1 Mahlzeit eingeplant} other{{count} Mahlzeiten eingeplant}}",
+  "@planApplied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planExcluded": "{count, plural, =1{1 Rezept passt nicht für alle} other{{count} Rezepte passen nicht für alle}}",
+  "@planExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planUnfilled": "{count, plural, =1{Für 1 Tag fehlt ein passendes Rezept} other{Für {count} Tage fehlen passende Rezepte}}",
+  "@planUnfilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoRecipes": "Noch keine passenden Rezepte. Lege Rezepte an oder lass dir von der KI welche vorschlagen.",
+  "planNothingFree": "Diese Woche ist schon komplett geplant.",
+  "planSoft": "Mag nicht: {what}",
+  "@planSoft": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictFor": "Nicht für {name}: {what}",
+  "@conflictFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictDiet": "Nicht {diet}",
+  "@conflictDiet": {
+    "placeholders": {
+      "diet": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictsTitle": "Passt nicht für alle",
+  "conflictSubstitutes": "Ersatz-Ideen",
+  "aiWish": "Wünsche (optional)",
+  "aiWishHint": "z. B. schnell unter der Woche, mehr Gemüse",
+  "aiSuggest": "Vorschlagen",
+  "aiThinking": "Das Modell denkt nach … (kann auf dem Server einige Minuten dauern)",
+  "aiFailed": "Kein Vorschlag möglich: {error}",
+  "@aiFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiEmpty": "Die Antwort war nicht verwertbar. Versuch es noch einmal.",
+  "aiNewRecipe": "Neue Idee · wird als Rezept gespeichert",
+  "aiUnsafe": "Verworfen — passt nicht für alle",
+  "aiSource": "KI-Vorschlag",
+  "recipeContains": "Enthält",
+  "recipeContainsHint": "Automatisch aus den Zutaten erkannt — antippen zum Korrigieren",
+  "recipeAllergensEdit": "Allergene korrigieren",
+  "recipeAllergensDetected": "erkannt",
+  "recipeFitsAll": "Passt für alle",
+  "recipeDietVegan": "vegan",
+  "recipeDietVegetarian": "vegetarisch",
+  "recipeDietPescatarian": "mit Fisch",
+  "recipeDietOmnivore": "mit Fleisch",
+  "shopAddHint": "Was fehlt? z. B. „2 l Milch, Eier“",
+  "shopVoiceTooltip": "Per Sprache hinzufügen",
+  "shopAdded": "{count, plural, =0{Nichts hinzugefügt} =1{1 Artikel auf der Liste} other{{count} Artikel auf der Liste}}",
+  "@shopAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopAddedNames": "Auf der Liste: {name}",
+  "@shopAddedNames": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAllStores": "Alle",
+  "shopAmount": "Menge",
+  "shopUnit": "Einheit",
+  "shopNote": "Notiz",
+  "shopItemName": "Artikel",
+  "shopAnyStore": "Egal wo",
+  "shopWhere": "Wo kaufen?",
+  "shopUsuallyAt": "Meist bei {name} gekauft",
+  "@shopUsuallyAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDepartment": "Abteilung",
+  "shopDepartmentHint": "Wird für diesen Artikel gemerkt — auch auf den anderen Geräten.",
+  "shopStaple": "Immer da haben",
+  "shopStapleHint": "Erscheint als Vorschlag, wenn es länger nicht gekauft wurde.",
+  "shopDeleted": "„{name}“ gelöscht",
+  "@shopDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFor": "für {name}",
+  "@shopFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopManageStores": "Läden & Gänge",
+  "shopClearDone": "Erledigte entfernen",
+  "shopCleared": "{count, plural, =0{Nichts zu entfernen} =1{1 erledigter Artikel entfernt} other{{count} erledigte Artikel entfernt}}",
+  "@shopCleared": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopGoShopping": "Einkaufen",
+  "shopGoShoppingAt": "Einkaufen bei {name}",
+  "@shopGoShoppingAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopWhichStore": "Wo kaufst du ein?",
+  "shopEmptyTitle": "Alles da!",
+  "shopEmptyMessage": "Tippe oben, was fehlt — oder sag es einfach: „Milch, Eier und Spülmittel bei Rewe“.",
+  "shopVoiceButton": "Sprechen",
+  "shopVoiceTitle": "Was fehlt?",
+  "shopVoiceHint": "Zum Beispiel: „Zwei Liter Milch, Eier und Spülmittel bei Rewe“",
+  "shopOtherHint": "Tippe auf ⋯ und wähle eine Abteilung — die App merkt es sich.",
+  "shopDoneSection": "Erledigt ({count})",
+  "@shopDoneSection": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopRestock": "Bald wieder nötig:",
+  "shopNotFoundAt": "Gab’s nicht bei {name}",
+  "@shopNotFoundAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopLastStore": "letztem Laden",
+  "storeModeTitle": "Bei {name}",
+  "@storeModeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storeModeDone": "Fertig",
+  "storeModeAllDone": "Alles im Wagen!",
+  "storeModeNotFound": "Gab’s nicht",
+  "storeModeCart": "Im Wagen ({count})",
+  "@storeModeCart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storeModeLeft": "{count, plural, =1{1 Artikel ist noch offen.} other{{count} Artikel sind noch offen.}}",
+  "@storeModeLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storeModeMoveTo": "Für {name} vormerken",
+  "@storeModeMoveTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storeModeKeep": "Auf der Liste lassen",
+  "storesAdd": "Laden hinzufügen",
+  "storesAddHint": "z. B. Lidl, Edeka, dm, Wochenmarkt",
+  "storesIntro": "Halte gedrückt und ziehe, um die Reihenfolge zu ändern. Tippe auf einen Laden für Name, Farbe und Gänge.",
+  "storesOpen": "{count} offen",
+  "@storesOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storesDeleted": "{name} gelöscht",
+  "@storesDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storesAisles": "Gang-Reihenfolge",
+  "storesAislesHint": "Lernt beim Einkaufen von selbst mit. Hier kannst du sie auch selbst ziehen.",
+  "storesAislesOf": "Gänge bei {name}",
+  "@storesAislesOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storesDepartments": "Abteilungen",
+  "storesDepartmentsHint": "Reihenfolge der Ansicht „Alle“. Eigene Abteilungen mit +.",
+  "storesAddDepartment": "Abteilung hinzufügen",
+  "voiceListening": "Ich höre zu …",
+  "voiceStarting": "Einen Moment …",
+  "voiceUnavailable": "Spracherkennung ist auf diesem Gerät nicht verfügbar. Tippe es einfach:",
+  "voiceError": "Das hat nicht geklappt. Nochmal versuchen oder tippen:",
+  "voiceTypeInstead": "Milch, Eier, Brot …",
+  "voiceRetry": "Nochmal",
+  "voiceDone": "Fertig",
+  "voiceNothing": "Ich habe keinen Artikel verstanden.",
+  "voiceNothingHeard": "Nichts gehört. Tippe aufs Mikrofon und sprich.",
+  "widgetOverdue": "überfällig",
+  "widgetMealsTitle": "Essensplan",
+  "widgetMealsEmpty": "Noch nichts geplant",
+  "widgetTomorrow": "Morgen"
+}

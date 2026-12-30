@@ -1,0 +1,90 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Optionaler Abgleich mit dem eigenen Mai Hub (nur die vom Nutzer
+         eingetragene Adresse, Inhalte Ende-zu-Ende-verschlüsselt). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Einkaufsliste per Sprache (nur auf Tastendruck). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Einladungs-/Geräte-QR-Code des Hubs scannen. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <application
+        android:label="Meal Prep"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <!-- Homescreen-Widgets: Einkaufsliste, Essensplan. -->
+        <receiver
+            android:name=".widgets.ShoppingWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_shopping_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shopping_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.MealsWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_meals_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_meals_info" />
+        </receiver>
+        <!-- Listen in Widgets bis Android 11. -->
+        <service
+            android:name=".widgets.WidgetListService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <!-- Prognose-Übersicht im Mai Launcher: Widget-Stand nur für Mai-Apps
+             mit gleicher Signatur (Prüfung in SummaryProvider). Authority nie ändern. -->
+        <provider
+            android:name=".widgets.SummaryProvider"
+            android:authorities="space.mai.mai_meal_prep.summary"
+            android:exported="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- Widget-Links (maimeal-widget://…) wertet die App selbst aus
+                 (Kanal mai/widgets), nicht der Flutter-Router. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Spracherkennung (speech_to_text) ab Android 11 -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+    </queries>
+</manifest>

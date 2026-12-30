@@ -1,0 +1,299 @@
+# Meal Prep — CI
+# Analyse + Tests, danach Release-APK als Artefakt zum Testen; auf dem
+# Standard-Branch mit Signatur-Secrets zusätzlich signierte App-Bundles (AAB).
+name: CI
+
+on:
+  push:
+    # Alle Branches: APK-Build früh validieren.
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+# Nur lesen; keine Schreibrechte für Actions im CI.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.6"
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+  dart-packages:
+    name: Backup format
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        package: [packages/mai_backup_format]
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Flutter (Dart SDK)
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.6"
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: dart pub get
+
+      - name: Analyze
+        run: dart analyze --fatal-infos
+
+      - name: Test
+        run: dart test
+
+  # Abgleich gegen einen echten Mai Hub (gleicher Stand wie in pubspec.yaml):
+  # Familie teilen, Konflikte, Grabsteine, Gerät koppeln, KI-Freigabe.
+  hub-e2e:
+    name: Hub sync (E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HUB_REF: 7f1597d671fae59d6ab2c41cf435efa5019d4a9a
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout Mai Hub
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: mai-space/app-hub
+          ref: ${{ env.HUB_REF }}
+          path: .hub
+
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: .hub/server/go.mod
+          cache-dependency-path: .hub/server/go.sum
+
+      - name: Start hub
+        working-directory: .hub/server
+        run: |
+          go build -o "$RUNNER_TEMP/mai-hub" ./cmd/mai-hub
+          # Kleiner Ersatz für Ollama, damit die KI-Freigabe prüfbar ist.
+          python3 -I "$GITHUB_WORKSPACE/tool/ci/fake_ollama.py" &
+          mkdir -p "$RUNNER_TEMP/hubdata"
+          HUB_ADDR=127.0.0.1:8099 HUB_DATA_DIR="$RUNNER_TEMP/hubdata" HUB_SETUP_CODE=ci \
+            HUB_AI_ENABLED=1 HUB_AI_URL=http://127.0.0.1:11999 HUB_AI_APPS=mealprep \
+            "$RUNNER_TEMP/mai-hub" > "$RUNNER_TEMP/hub.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8099/healthz >/dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/hub.log"
+          exit 1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.6"
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Sync test against hub
+        run: flutter test test/hub_sync_test.dart
+        env:
+          HUB_E2E_URL: http://127.0.0.1:8099
+          HUB_E2E_SETUP: ci
+
+  build-apk:
+    name: Release APK
+    needs: [analyze-test, dart-packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Signiertes App-Bundle nur auf dem Standard-Branch und nur, wenn die
+      # Signatur-Secrets angelegt sind (Anleitung: project-docs/RELEASE.md).
+      # Sonst wie bisher: APK mit Debug-Schlüssel.
+      SIGN_RELEASE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # ubuntu-latest liefert ANDROID_HOME bereits (Runner-Image).
+      # Kein android-actions/setup-android — das scheiterte im ersten Run.
+      - name: Setup Java
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.6"
+          channel: stable
+          cache: true
+
+      - name: Accept Android licenses
+        run: yes | flutter doctor --android-licenses >/dev/null 2>&1 || true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Flutter doctor
+        run: flutter doctor -v
+
+      # Keystore und key.properties nur im Runner, nie im Repo oder Log.
+      - name: Write signing config
+        if: env.SIGN_RELEASE == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASSWORD" ] || missing="$missing ANDROID_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secrets:$missing — see project-docs/RELEASE.md"
+            exit 1
+          fi
+          umask 077
+          keystore="$RUNNER_TEMP/upload-keystore.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          {
+            printf 'storeFile=%s\n' "$keystore"
+            printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+          } > android/key.properties
+          echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        run: |
+          set -o pipefail
+          if ! flutter build apk --release 2>&1 | tee apk-build.log; then
+            {
+              echo "## APK build failed"
+              echo
+              echo '```text'
+              # Kontext um den eigentlichen Fehler (nicht nur die FAILURE-Zeile)
+              if grep -n 'What went wrong:' apk-build.log >/dev/null 2>&1; then
+                start=$(grep -n 'What went wrong:' apk-build.log | tail -n 1 | cut -d: -f1)
+                start=$((start > 5 ? start - 5 : 1))
+                sed -n "${start},$((start + 40))p" apk-build.log
+              else
+                tail -n 120 apk-build.log
+              fi
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            # Annotationen: Fehlerblock, nicht die pub-outdated-Liste
+            if grep -n 'What went wrong:' apk-build.log >/dev/null 2>&1; then
+              start=$(grep -n 'What went wrong:' apk-build.log | tail -n 1 | cut -d: -f1)
+              start=$((start > 2 ? start - 2 : 1))
+              sed -n "${start},$((start + 25))p" apk-build.log
+            else
+              tail -n 30 apk-build.log
+            fi | while IFS= read -r line; do
+              safe=$(printf '%s' "$line" | tr '|' '/' | cut -c1-200)
+              # Leere Zeilen und reine Trenner überspringen
+              case "$safe" in
+                ''|'---'*|'===') continue ;;
+              esac
+              echo "::error::$safe"
+            done
+            exit 1
+          fi
+        env:
+          # Runner-RAM schonen; Daemon in CI ausschalten
+          GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+      # Play Store: App-Bundle mit dem Upload-Schlüssel.
+      - name: Build signed app bundle
+        if: env.SIGN_RELEASE == 'true'
+        run: flutter build appbundle --release
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+      - name: Verify upload signature
+        if: env.SIGN_RELEASE == 'true'
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
+          for file in build/app/outputs/bundle/release/app-release.aab \
+                      build/app/outputs/flutter-apk/app-release.apk; do
+            if [ "${file##*.}" = apk ]; then
+              cert=$("$apksigner" verify --print-certs "$file" 2>/dev/null | head -n 5)
+            else
+              cert=$(keytool -printcert -jarfile "$file")
+            fi
+            if [ -z "$cert" ] || printf '%s' "$cert" | grep -q 'CN=Android Debug'; then
+              echo "::error::$file is not signed with the upload key."
+              exit 1
+            fi
+            printf '%s\n' "$cert" | grep -E 'Owner:|DN:|SHA-?256' || true
+          done
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/upload-keystore.jks"
+
+      - name: Upload app bundles
+        if: success() && env.SIGN_RELEASE == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mai-meal-prep-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload APK build log (failure)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: apk-build-log
+          path: apk-build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Einheitlicher Dateiname für alle Mai-Apps: <repo>.apk
+      - name: Rename APK
+        if: success()
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/mai-meal-prep.apk
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mai-meal-prep-apk
+          path: build/app/outputs/flutter-apk/mai-meal-prep.apk
+          if-no-files-found: error
+          retention-days: 14

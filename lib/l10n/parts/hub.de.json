@@ -1,0 +1,123 @@
+{
+  "hubTitle": "Familienserver",
+  "hubIntro": "Optional: Über euren eigenen Mai Hub teilt die Familie Profile, Rezepte, Wochenplan und Einkaufsliste — Ende-zu-Ende verschlüsselt.",
+  "hubConnect": "Verbinden",
+  "hubNotConnected": "Nicht verbunden — alles bleibt auf diesem Gerät",
+  "hubConnectedAs": "Verbunden als {handle}",
+  "@hubConnectedAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "hubFamily": "Familie: {name}",
+  "@hubFamily": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNoFamily": "Noch keine Familie",
+  "hubCreateFamily": "Familie anlegen",
+  "hubFamilyName": "Name der Familie",
+  "hubInvite": "Familienmitglied einladen",
+  "hubInviteIntro": "Auf dem anderen Handy Meal Prep öffnen → Familie → Familienserver → „Einladung scannen“. Der Code gilt 72 Stunden und einmal.",
+  "hubSecurityCode": "Sicherheitscode: {code}",
+  "@hubSecurityCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSecurityCodeHint": "Vergleicht den Code laut — so kann sich niemand dazwischenschalten.",
+  "hubLinkApp": "Andere Mai-App verbinden",
+  "hubLinkAppIntro": "In der anderen Mai-App (oder auf einem weiteren Gerät) „Mit bestehendem Konto“ wählen und diesen Code scannen. Gültig für kurze Zeit.",
+  "hubRecovery": "Wiederherstellungsschlüssel",
+  "hubRecoveryIntro": "Schreib ihn auf oder drucke ihn aus. Ohne ihn sind eure geteilten Daten weg, wenn alle Geräte verloren gehen.",
+  "hubSyncNow": "Jetzt abgleichen",
+  "hubSyncing": "Gleiche ab …",
+  "hubLastSync": "Zuletzt abgeglichen: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Noch nicht abgeglichen",
+  "hubWaitingForKeys": "Warte auf Freigabe durch ein Familienmitglied (passiert automatisch, sobald dessen App abgleicht).",
+  "hubError": "Abgleich fehlgeschlagen: {error}",
+  "@hubError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubIdentityChanged": "Achtung: Der Sicherheitscode eines Familienmitglieds hat sich geändert. Abgleich angehalten.",
+  "hubDisconnect": "Verbindung trennen",
+  "hubDisconnectConfirm": "Dieses Gerät gleicht danach nicht mehr ab. Alle Daten bleiben hier erhalten.",
+  "hubServer": "Server-Adresse",
+  "hubServerHint": "z. B. https://hub.familie.example",
+  "hubHandle": "Benutzername",
+  "hubHandleHint": "Kleinbuchstaben, z. B. alex",
+  "hubScanInvite": "Einladung scannen",
+  "hubModeInvite": "Mit Einladung",
+  "hubModeSetup": "Neuer Server",
+  "hubModeLink": "Bestehendes Konto",
+  "hubModeRecover": "Wiederherstellen",
+  "hubSetupCode": "Einrichtungscode",
+  "hubSetupCodeHint": "Steht beim ersten Start im Log des Servers",
+  "hubLinkCode": "Kopplungs-Link (maihub:1/link…)",
+  "hubInviteCode": "Einladungs-Link (maihub:1/invite…)",
+  "hubRecoveryKey": "Wiederherstellungsschlüssel",
+  "hubScan": "QR-Code scannen",
+  "hubScanHint": "Einladung oder Kopplungs-Link vom anderen Gerät",
+  "hubCheck": "Server prüfen",
+  "hubCheckOk": "Server erreichbar (Mai Hub {version})",
+  "@hubCheckOk": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "hubCheckFailed": "Server nicht erreichbar oder kein Mai Hub",
+  "hubConnected": "Verbunden",
+  "hubFailed": "Verbinden fehlgeschlagen: {error}",
+  "@hubFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInviteFrom": "Einladung in die Familie „{name}“",
+  "@hubInviteFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNetworkNote": "Die App verbindet sich nur mit der hier eingetragenen Adresse.",
+  "aiTitle": "KI-Vorschläge",
+  "aiSwitch": "KI über den Familienserver",
+  "aiSwitchHint": "Wochenplan und neue Rezeptideen von eurem eigenen Sprachmodell (Standard: Gemma 4). Alles geht auch ohne KI.",
+  "aiNeedsServer": "Braucht einen verbundenen Familienserver mit KI.",
+  "aiNotAllowed": "Auf dem Server ist KI aus oder für Meal Prep nicht freigegeben.",
+  "aiReady": "Bereit ({model})",
+  "@aiReady": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConsentTitle": "Anfrage an euren Server",
+  "aiConsentText": "Für den Vorschlag gehen Kürzel der Personen, ihre Unverträglichkeiten/Allergien, Ernährungsform, Abneigungen und eure Rezepttitel im Klartext an euren Familienserver. Namen werden nicht gesendet, und der Server speichert nichts davon.",
+  "aiConsentOk": "Verstanden"
+}

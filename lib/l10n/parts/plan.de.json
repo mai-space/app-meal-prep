@@ -1,0 +1,98 @@
+{
+  "todayMeal": "Heute gibt’s",
+  "todayShoppingEmpty": "Einkaufsliste ist leer",
+  "planFamily": "Familienplan",
+  "planFamilyHint": "Füllt freie Tage mit Rezepten, die für alle passen",
+  "planWithAi": "Mit KI planen",
+  "planEaters": "Wer isst mit?",
+  "planDays": "{count, plural, =1{1 freier Tag} other{{count} freie Tage}}",
+  "@planDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planReroll": "Neu würfeln",
+  "planApply": "Übernehmen",
+  "planApplied": "{count, plural, =1{1 Mahlzeit eingeplant} other{{count} Mahlzeiten eingeplant}}",
+  "@planApplied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planExcluded": "{count, plural, =1{1 Rezept passt nicht für alle} other{{count} Rezepte passen nicht für alle}}",
+  "@planExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planUnfilled": "{count, plural, =1{Für 1 Tag fehlt ein passendes Rezept} other{Für {count} Tage fehlen passende Rezepte}}",
+  "@planUnfilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoRecipes": "Noch keine passenden Rezepte. Lege Rezepte an oder lass dir von der KI welche vorschlagen.",
+  "planNothingFree": "Diese Woche ist schon komplett geplant.",
+  "planSoft": "Mag nicht: {what}",
+  "@planSoft": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictFor": "Nicht für {name}: {what}",
+  "@conflictFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictDiet": "Nicht {diet}",
+  "@conflictDiet": {
+    "placeholders": {
+      "diet": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictsTitle": "Passt nicht für alle",
+  "conflictSubstitutes": "Ersatz-Ideen",
+  "aiWish": "Wünsche (optional)",
+  "aiWishHint": "z. B. schnell unter der Woche, mehr Gemüse",
+  "aiSuggest": "Vorschlagen",
+  "aiThinking": "Das Modell denkt nach … (kann auf dem Server einige Minuten dauern)",
+  "aiFailed": "Kein Vorschlag möglich: {error}",
+  "@aiFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiEmpty": "Die Antwort war nicht verwertbar. Versuch es noch einmal.",
+  "aiNewRecipe": "Neue Idee · wird als Rezept gespeichert",
+  "aiUnsafe": "Verworfen — passt nicht für alle",
+  "aiSource": "KI-Vorschlag",
+  "recipeContains": "Enthält",
+  "recipeContainsHint": "Automatisch aus den Zutaten erkannt — antippen zum Korrigieren",
+  "recipeAllergensEdit": "Allergene korrigieren",
+  "recipeAllergensDetected": "erkannt",
+  "recipeFitsAll": "Passt für alle",
+  "recipeDietVegan": "vegan",
+  "recipeDietVegetarian": "vegetarisch",
+  "recipeDietPescatarian": "mit Fisch",
+  "recipeDietOmnivore": "mit Fleisch"
+}

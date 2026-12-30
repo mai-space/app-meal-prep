@@ -1,0 +1,98 @@
+{
+  "todayMeal": "Today",
+  "todayShoppingEmpty": "Shopping list is empty",
+  "planFamily": "Family plan",
+  "planFamilyHint": "Fills free days with recipes that suit everyone",
+  "planWithAi": "Plan with AI",
+  "planEaters": "Who’s eating?",
+  "planDays": "{count, plural, =1{1 free day} other{{count} free days}}",
+  "@planDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planReroll": "Shuffle",
+  "planApply": "Apply",
+  "planApplied": "{count, plural, =1{1 meal planned} other{{count} meals planned}}",
+  "@planApplied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planExcluded": "{count, plural, =1{1 recipe doesn’t suit everyone} other{{count} recipes don’t suit everyone}}",
+  "@planExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planUnfilled": "{count, plural, =1{No suitable recipe for 1 day} other{No suitable recipes for {count} days}}",
+  "@planUnfilled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoRecipes": "No suitable recipes yet. Add recipes or let the AI suggest some.",
+  "planNothingFree": "This week is already fully planned.",
+  "planSoft": "Dislikes: {what}",
+  "@planSoft": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictFor": "Not for {name}: {what}",
+  "@conflictFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictDiet": "Not {diet}",
+  "@conflictDiet": {
+    "placeholders": {
+      "diet": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictsTitle": "Doesn’t suit everyone",
+  "conflictSubstitutes": "Substitutes",
+  "aiWish": "Wishes (optional)",
+  "aiWishHint": "e.g. quick on weekdays, more veggies",
+  "aiSuggest": "Suggest",
+  "aiThinking": "The model is thinking … (can take a few minutes on the server)",
+  "aiFailed": "No suggestion possible: {error}",
+  "@aiFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiEmpty": "The answer was not usable. Please try again.",
+  "aiNewRecipe": "New idea · saved as a recipe",
+  "aiUnsafe": "Discarded — doesn’t suit everyone",
+  "aiSource": "AI suggestion",
+  "recipeContains": "Contains",
+  "recipeContainsHint": "Detected from the ingredients — tap to correct",
+  "recipeAllergensEdit": "Correct allergens",
+  "recipeAllergensDetected": "detected",
+  "recipeFitsAll": "Suits everyone",
+  "recipeDietVegan": "vegan",
+  "recipeDietVegetarian": "vegetarian",
+  "recipeDietPescatarian": "with fish",
+  "recipeDietOmnivore": "with meat"
+}
