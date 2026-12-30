@@ -182,6 +182,16 @@ class $ProfilesTable extends Profiles with TableInfo<$ProfilesTable, Profile> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _extraMeta = const VerificationMeta('extra');
+  @override
+  late final GeneratedColumn<String> extra = GeneratedColumn<String>(
+    'extra',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -200,6 +210,7 @@ class $ProfilesTable extends Profiles with TableInfo<$ProfilesTable, Profile> {
     managedBy,
     eatsWithFamily,
     sortOrder,
+    extra,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -319,6 +330,12 @@ class $ProfilesTable extends Profiles with TableInfo<$ProfilesTable, Profile> {
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
       );
     }
+    if (data.containsKey('extra')) {
+      context.handle(
+        _extraMeta,
+        extra.isAcceptableOrUnknown(data['extra']!, _extraMeta),
+      );
+    }
     return context;
   }
 
@@ -392,6 +409,10 @@ class $ProfilesTable extends Profiles with TableInfo<$ProfilesTable, Profile> {
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
       )!,
+      extra: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extra'],
+      )!,
     );
   }
 
@@ -428,6 +449,10 @@ class Profile extends DataClass implements Insertable<Profile> {
   /// Isst normalerweise mit (Standard für neue Mahlzeiten).
   final bool eatsWithFamily;
   final int sortOrder;
+
+  /// Unbekannte Felder aus dem Hub (andere Mai-Apps, neuere Versionen),
+  /// als JSON-Objekt; werden beim Hochladen unverändert mitgeschickt.
+  final String extra;
   const Profile({
     required this.id,
     required this.updatedAt,
@@ -445,6 +470,7 @@ class Profile extends DataClass implements Insertable<Profile> {
     required this.managedBy,
     required this.eatsWithFamily,
     required this.sortOrder,
+    required this.extra,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -471,6 +497,7 @@ class Profile extends DataClass implements Insertable<Profile> {
     map['managed_by'] = Variable<String>(managedBy);
     map['eats_with_family'] = Variable<bool>(eatsWithFamily);
     map['sort_order'] = Variable<int>(sortOrder);
+    map['extra'] = Variable<String>(extra);
     return map;
   }
 
@@ -498,6 +525,7 @@ class Profile extends DataClass implements Insertable<Profile> {
       managedBy: Value(managedBy),
       eatsWithFamily: Value(eatsWithFamily),
       sortOrder: Value(sortOrder),
+      extra: Value(extra),
     );
   }
 
@@ -523,6 +551,7 @@ class Profile extends DataClass implements Insertable<Profile> {
       managedBy: serializer.fromJson<String>(json['managedBy']),
       eatsWithFamily: serializer.fromJson<bool>(json['eatsWithFamily']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      extra: serializer.fromJson<String>(json['extra']),
     );
   }
   @override
@@ -545,6 +574,7 @@ class Profile extends DataClass implements Insertable<Profile> {
       'managedBy': serializer.toJson<String>(managedBy),
       'eatsWithFamily': serializer.toJson<bool>(eatsWithFamily),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'extra': serializer.toJson<String>(extra),
     };
   }
 
@@ -565,6 +595,7 @@ class Profile extends DataClass implements Insertable<Profile> {
     String? managedBy,
     bool? eatsWithFamily,
     int? sortOrder,
+    String? extra,
   }) => Profile(
     id: id ?? this.id,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -582,6 +613,7 @@ class Profile extends DataClass implements Insertable<Profile> {
     managedBy: managedBy ?? this.managedBy,
     eatsWithFamily: eatsWithFamily ?? this.eatsWithFamily,
     sortOrder: sortOrder ?? this.sortOrder,
+    extra: extra ?? this.extra,
   );
   Profile copyWithCompanion(ProfilesCompanion data) {
     return Profile(
@@ -603,6 +635,7 @@ class Profile extends DataClass implements Insertable<Profile> {
           ? data.eatsWithFamily.value
           : this.eatsWithFamily,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      extra: data.extra.present ? data.extra.value : this.extra,
     );
   }
 
@@ -624,7 +657,8 @@ class Profile extends DataClass implements Insertable<Profile> {
           ..write('userId: $userId, ')
           ..write('managedBy: $managedBy, ')
           ..write('eatsWithFamily: $eatsWithFamily, ')
-          ..write('sortOrder: $sortOrder')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('extra: $extra')
           ..write(')'))
         .toString();
   }
@@ -647,6 +681,7 @@ class Profile extends DataClass implements Insertable<Profile> {
     managedBy,
     eatsWithFamily,
     sortOrder,
+    extra,
   );
   @override
   bool operator ==(Object other) =>
@@ -667,7 +702,8 @@ class Profile extends DataClass implements Insertable<Profile> {
           other.userId == this.userId &&
           other.managedBy == this.managedBy &&
           other.eatsWithFamily == this.eatsWithFamily &&
-          other.sortOrder == this.sortOrder);
+          other.sortOrder == this.sortOrder &&
+          other.extra == this.extra);
 }
 
 class ProfilesCompanion extends UpdateCompanion<Profile> {
@@ -687,6 +723,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
   final Value<String> managedBy;
   final Value<bool> eatsWithFamily;
   final Value<int> sortOrder;
+  final Value<String> extra;
   final Value<int> rowid;
   const ProfilesCompanion({
     this.id = const Value.absent(),
@@ -705,6 +742,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
     this.managedBy = const Value.absent(),
     this.eatsWithFamily = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.extra = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ProfilesCompanion.insert({
@@ -724,6 +762,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
     this.managedBy = const Value.absent(),
     this.eatsWithFamily = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.extra = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        updatedAt = Value(updatedAt),
@@ -747,6 +786,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
     Expression<String>? managedBy,
     Expression<bool>? eatsWithFamily,
     Expression<int>? sortOrder,
+    Expression<String>? extra,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -766,6 +806,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
       if (managedBy != null) 'managed_by': managedBy,
       if (eatsWithFamily != null) 'eats_with_family': eatsWithFamily,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (extra != null) 'extra': extra,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -787,6 +828,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
     Value<String>? managedBy,
     Value<bool>? eatsWithFamily,
     Value<int>? sortOrder,
+    Value<String>? extra,
     Value<int>? rowid,
   }) {
     return ProfilesCompanion(
@@ -806,6 +848,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
       managedBy: managedBy ?? this.managedBy,
       eatsWithFamily: eatsWithFamily ?? this.eatsWithFamily,
       sortOrder: sortOrder ?? this.sortOrder,
+      extra: extra ?? this.extra,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -861,6 +904,9 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
+    if (extra.present) {
+      map['extra'] = Variable<String>(extra.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -886,6 +932,7 @@ class ProfilesCompanion extends UpdateCompanion<Profile> {
           ..write('managedBy: $managedBy, ')
           ..write('eatsWithFamily: $eatsWithFamily, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('extra: $extra, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1031,6 +1078,16 @@ class $DietsTable extends Diets with TableInfo<$DietsTable, Diet> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _extraMeta = const VerificationMeta('extra');
+  @override
+  late final GeneratedColumn<String> extra = GeneratedColumn<String>(
+    'extra',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1045,6 +1102,7 @@ class $DietsTable extends Diets with TableInfo<$DietsTable, Diet> {
     diet,
     dislikes,
     notes,
+    extra,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1136,6 +1194,12 @@ class $DietsTable extends Diets with TableInfo<$DietsTable, Diet> {
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
+    if (data.containsKey('extra')) {
+      context.handle(
+        _extraMeta,
+        extra.isAcceptableOrUnknown(data['extra']!, _extraMeta),
+      );
+    }
     return context;
   }
 
@@ -1193,6 +1257,10 @@ class $DietsTable extends Diets with TableInfo<$DietsTable, Diet> {
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       )!,
+      extra: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extra'],
+      )!,
     );
   }
 
@@ -1223,6 +1291,10 @@ class Diet extends DataClass implements Insertable<Diet> {
   /// Mag nicht (frei, eine Angabe pro Zeile).
   final String dislikes;
   final String notes;
+
+  /// Unbekannte Felder aus dem Hub (andere Mai-Apps, neuere Versionen),
+  /// als JSON-Objekt; werden beim Hochladen unverändert mitgeschickt.
+  final String extra;
   const Diet({
     required this.id,
     required this.updatedAt,
@@ -1236,6 +1308,7 @@ class Diet extends DataClass implements Insertable<Diet> {
     required this.diet,
     required this.dislikes,
     required this.notes,
+    required this.extra,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1252,6 +1325,7 @@ class Diet extends DataClass implements Insertable<Diet> {
     map['diet'] = Variable<String>(diet);
     map['dislikes'] = Variable<String>(dislikes);
     map['notes'] = Variable<String>(notes);
+    map['extra'] = Variable<String>(extra);
     return map;
   }
 
@@ -1269,6 +1343,7 @@ class Diet extends DataClass implements Insertable<Diet> {
       diet: Value(diet),
       dislikes: Value(dislikes),
       notes: Value(notes),
+      extra: Value(extra),
     );
   }
 
@@ -1290,6 +1365,7 @@ class Diet extends DataClass implements Insertable<Diet> {
       diet: serializer.fromJson<String>(json['diet']),
       dislikes: serializer.fromJson<String>(json['dislikes']),
       notes: serializer.fromJson<String>(json['notes']),
+      extra: serializer.fromJson<String>(json['extra']),
     );
   }
   @override
@@ -1308,6 +1384,7 @@ class Diet extends DataClass implements Insertable<Diet> {
       'diet': serializer.toJson<String>(diet),
       'dislikes': serializer.toJson<String>(dislikes),
       'notes': serializer.toJson<String>(notes),
+      'extra': serializer.toJson<String>(extra),
     };
   }
 
@@ -1324,6 +1401,7 @@ class Diet extends DataClass implements Insertable<Diet> {
     String? diet,
     String? dislikes,
     String? notes,
+    String? extra,
   }) => Diet(
     id: id ?? this.id,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1337,6 +1415,7 @@ class Diet extends DataClass implements Insertable<Diet> {
     diet: diet ?? this.diet,
     dislikes: dislikes ?? this.dislikes,
     notes: notes ?? this.notes,
+    extra: extra ?? this.extra,
   );
   Diet copyWithCompanion(DietsCompanion data) {
     return Diet(
@@ -1354,6 +1433,7 @@ class Diet extends DataClass implements Insertable<Diet> {
       diet: data.diet.present ? data.diet.value : this.diet,
       dislikes: data.dislikes.present ? data.dislikes.value : this.dislikes,
       notes: data.notes.present ? data.notes.value : this.notes,
+      extra: data.extra.present ? data.extra.value : this.extra,
     );
   }
 
@@ -1371,7 +1451,8 @@ class Diet extends DataClass implements Insertable<Diet> {
           ..write('allergies: $allergies, ')
           ..write('diet: $diet, ')
           ..write('dislikes: $dislikes, ')
-          ..write('notes: $notes')
+          ..write('notes: $notes, ')
+          ..write('extra: $extra')
           ..write(')'))
         .toString();
   }
@@ -1390,6 +1471,7 @@ class Diet extends DataClass implements Insertable<Diet> {
     diet,
     dislikes,
     notes,
+    extra,
   );
   @override
   bool operator ==(Object other) =>
@@ -1406,7 +1488,8 @@ class Diet extends DataClass implements Insertable<Diet> {
           other.allergies == this.allergies &&
           other.diet == this.diet &&
           other.dislikes == this.dislikes &&
-          other.notes == this.notes);
+          other.notes == this.notes &&
+          other.extra == this.extra);
 }
 
 class DietsCompanion extends UpdateCompanion<Diet> {
@@ -1422,6 +1505,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
   final Value<String> diet;
   final Value<String> dislikes;
   final Value<String> notes;
+  final Value<String> extra;
   final Value<int> rowid;
   const DietsCompanion({
     this.id = const Value.absent(),
@@ -1436,6 +1520,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
     this.diet = const Value.absent(),
     this.dislikes = const Value.absent(),
     this.notes = const Value.absent(),
+    this.extra = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DietsCompanion.insert({
@@ -1451,6 +1536,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
     this.diet = const Value.absent(),
     this.dislikes = const Value.absent(),
     this.notes = const Value.absent(),
+    this.extra = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        updatedAt = Value(updatedAt),
@@ -1468,6 +1554,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
     Expression<String>? diet,
     Expression<String>? dislikes,
     Expression<String>? notes,
+    Expression<String>? extra,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1483,6 +1570,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
       if (diet != null) 'diet': diet,
       if (dislikes != null) 'dislikes': dislikes,
       if (notes != null) 'notes': notes,
+      if (extra != null) 'extra': extra,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1500,6 +1588,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
     Value<String>? diet,
     Value<String>? dislikes,
     Value<String>? notes,
+    Value<String>? extra,
     Value<int>? rowid,
   }) {
     return DietsCompanion(
@@ -1515,6 +1604,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
       diet: diet ?? this.diet,
       dislikes: dislikes ?? this.dislikes,
       notes: notes ?? this.notes,
+      extra: extra ?? this.extra,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1558,6 +1648,9 @@ class DietsCompanion extends UpdateCompanion<Diet> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (extra.present) {
+      map['extra'] = Variable<String>(extra.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1579,6 +1672,7 @@ class DietsCompanion extends UpdateCompanion<Diet> {
           ..write('diet: $diet, ')
           ..write('dislikes: $dislikes, ')
           ..write('notes: $notes, ')
+          ..write('extra: $extra, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8625,6 +8719,7 @@ typedef $$ProfilesTableCreateCompanionBuilder = ProfilesCompanion Function({
   Value<String> managedBy,
   Value<bool> eatsWithFamily,
   Value<int> sortOrder,
+  Value<String> extra,
   Value<int> rowid,
 });
 typedef $$ProfilesTableUpdateCompanionBuilder = ProfilesCompanion Function({
@@ -8644,6 +8739,7 @@ typedef $$ProfilesTableUpdateCompanionBuilder = ProfilesCompanion Function({
   Value<String> managedBy,
   Value<bool> eatsWithFamily,
   Value<int> sortOrder,
+  Value<String> extra,
   Value<int> rowid,
 });
 
@@ -8733,6 +8829,11 @@ class $$ProfilesTableFilterComposer
 
   ColumnFilters<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extra => $composableBuilder(
+    column: $table.extra,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8825,6 +8926,11 @@ class $$ProfilesTableOrderingComposer
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get extra => $composableBuilder(
+    column: $table.extra,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProfilesTableAnnotationComposer
@@ -8885,6 +8991,9 @@ class $$ProfilesTableAnnotationComposer
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get extra =>
+      $composableBuilder(column: $table.extra, builder: (column) => column);
 }
 
 class $$ProfilesTableTableManager
@@ -8931,6 +9040,7 @@ class $$ProfilesTableTableManager
                 Value<String> managedBy = const Value.absent(),
                 Value<bool> eatsWithFamily = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String> extra = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProfilesCompanion(
                 id: id,
@@ -8949,6 +9059,7 @@ class $$ProfilesTableTableManager
                 managedBy: managedBy,
                 eatsWithFamily: eatsWithFamily,
                 sortOrder: sortOrder,
+                extra: extra,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8969,6 +9080,7 @@ class $$ProfilesTableTableManager
                 Value<String> managedBy = const Value.absent(),
                 Value<bool> eatsWithFamily = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String> extra = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProfilesCompanion.insert(
                 id: id,
@@ -8987,6 +9099,7 @@ class $$ProfilesTableTableManager
                 managedBy: managedBy,
                 eatsWithFamily: eatsWithFamily,
                 sortOrder: sortOrder,
+                extra: extra,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -9033,6 +9146,7 @@ typedef $$DietsTableCreateCompanionBuilder = DietsCompanion Function({
   Value<String> diet,
   Value<String> dislikes,
   Value<String> notes,
+  Value<String> extra,
   Value<int> rowid,
 });
 typedef $$DietsTableUpdateCompanionBuilder = DietsCompanion Function({
@@ -9048,6 +9162,7 @@ typedef $$DietsTableUpdateCompanionBuilder = DietsCompanion Function({
   Value<String> diet,
   Value<String> dislikes,
   Value<String> notes,
+  Value<String> extra,
   Value<int> rowid,
 });
 
@@ -9116,6 +9231,11 @@ class $$DietsTableFilterComposer extends Composer<_$AppDatabase, $DietsTable> {
 
   ColumnFilters<String> get notes => $composableBuilder(
     column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extra => $composableBuilder(
+    column: $table.extra,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9188,6 +9308,11 @@ class $$DietsTableOrderingComposer
     column: $table.notes,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get extra => $composableBuilder(
+    column: $table.extra,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DietsTableAnnotationComposer
@@ -9236,6 +9361,9 @@ class $$DietsTableAnnotationComposer
 
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get extra =>
+      $composableBuilder(column: $table.extra, builder: (column) => column);
 }
 
 class $$DietsTableTableManager
@@ -9278,6 +9406,7 @@ class $$DietsTableTableManager
                 Value<String> diet = const Value.absent(),
                 Value<String> dislikes = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String> extra = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DietsCompanion(
                 id: id,
@@ -9292,6 +9421,7 @@ class $$DietsTableTableManager
                 diet: diet,
                 dislikes: dislikes,
                 notes: notes,
+                extra: extra,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -9308,6 +9438,7 @@ class $$DietsTableTableManager
                 Value<String> diet = const Value.absent(),
                 Value<String> dislikes = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String> extra = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DietsCompanion.insert(
                 id: id,
@@ -9322,6 +9453,7 @@ class $$DietsTableTableManager
                 diet: diet,
                 dislikes: dislikes,
                 notes: notes,
+                extra: extra,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

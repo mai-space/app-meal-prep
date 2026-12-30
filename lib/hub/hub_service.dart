@@ -457,19 +457,31 @@ class HubService {
     } catch (_) {}
   }
 
-  /// Gibt es schon ein Profil mit meiner Konto-ID (z. B. aus einer anderen
-  /// Mai-App), wird das lokale „Ich“ darauf umgeschrieben (CLIENT-GUIDE § 4).
+  /// Mehrere Profile mit derselben Konto-ID (z. B. aus einer anderen
+  /// Mai-App): gleiche Regel wie in allen Mai-Apps — es bleibt das Profil mit
+  /// der kleinsten ID (String-Vergleich), die anderen werden Grabsteine und
+  /// Verweise umgehängt. Sonst „springen“ Profile zwischen den Apps.
   Future<void> _mergeOwnProfile() async {
-    final uid = _account?.userId;
-    if (uid == null) return;
     final db = ctx.db;
-    final mine = await (db.select(db.profiles)
-          ..where((t) => t.userId.equals(uid) & t.deleted.equals(false))
-          ..orderBy([(t) => OrderingTerm(expression: t.updatedAt)]))
+    final all = await (db.select(db.profiles)
+          ..where((t) => t.userId.isNotNull() & t.deleted.equals(false)))
         .get();
-    if (mine.length < 2 || !mine.any((p) => p.id == ctx.profileId)) return;
-    final keep = mine.firstWhere((p) => p.id != ctx.profileId);
-    final old = ctx.profileId;
+    final byUser = <String, List<Profile>>{};
+    for (final p in all) {
+      byUser.putIfAbsent(p.userId!, () => []).add(p);
+    }
+    for (final group in byUser.values) {
+      if (group.length < 2) continue;
+      group.sort((a, b) => a.id.compareTo(b.id));
+      for (final dup in group.skip(1)) {
+        await _mergeProfile(dup.id, group.first.id);
+      }
+    }
+  }
+
+  /// Profil [old] in [keepId] aufgehen lassen.
+  Future<void> _mergeProfile(String old, String keepId) async {
+    final db = ctx.db;
     await db.transaction(() async {
       final s = ctx.stamp();
       await (db.update(db.profiles)..where((t) => t.id.equals(old))).write(
@@ -485,14 +497,14 @@ class HubService {
       )..where((t) => t.id.equals(old))).getSingleOrNull();
       final keepDiet = await (db.select(
         db.diets,
-      )..where((t) => t.id.equals(keep.id))).getSingleOrNull();
+      )..where((t) => t.id.equals(keepId))).getSingleOrNull();
       if (oldDiet != null && keepDiet == null) {
         final s2 = ctx.stamp();
         await db
             .into(db.diets)
             .insert(
               oldDiet.copyWith(
-                id: keep.id,
+                id: keepId,
                 updatedAt: s2.updatedAt,
                 seq: s2.seq,
                 hubPushed: 0,
@@ -510,7 +522,7 @@ class HubService {
           'UPDATE $table SET $column = ?, updated_at = ?, seq = ? '
           'WHERE $column = ?',
           variables: [
-            Variable.withString(keep.id),
+            Variable.withString(keepId),
             Variable.withInt(s3.updatedAt),
             Variable.withInt(s3.seq),
             Variable.withString(old),
@@ -526,16 +538,18 @@ class HubService {
             .write(
               MealPlanEntriesCompanion(
                 eaterIds: Value(
-                  IdList.join(ids.map((e) => e == old ? keep.id : e)),
+                  IdList.join(ids.map((e) => e == old ? keepId : e)),
                 ),
                 updatedAt: Value(s4.updatedAt),
                 seq: Value(s4.seq),
               ),
             );
       }
-      await ctx.setSetting(SettingKeys.profileId, keep.id);
+      if (ctx.profileId == old) {
+        await ctx.setSetting(SettingKeys.profileId, keepId);
+      }
     });
-    ctx.profileId = keep.id;
+    if (ctx.profileId == old) ctx.profileId = keepId;
     ctx.notifyChanged();
   }
 

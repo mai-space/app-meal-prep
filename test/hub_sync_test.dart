@@ -126,9 +126,12 @@ void main() {
       expect(kimName(await sam.profiles.family()), 'Kim (Sam)');
 
       // Zweite Mai-App desselben Kontos (Kopplungs-Link): das eigene Profil
-      // wird zusammengeführt statt verdoppelt.
+      // wird zusammengeführt statt verdoppelt. Wie in allen Mai-Apps bleibt
+      // das Profil mit der kleinsten ID.
+      final ids = [alex.ctx.profileId];
       final link = await alex.hub.deviceLink();
       final alex2 = await _device('Alex');
+      ids.add(alex2.ctx.profileId);
       await alex2.hub.link(HubLink.tryParse(link.encode()) as DeviceLink);
       await alex2.hub.sync();
       await alex2.hub.sync();
@@ -136,7 +139,11 @@ void main() {
           .where((p) => p.profile.userId == alex.hub.account!.userId)
           .toList();
       expect(mine, hasLength(1));
-      expect(alex2.ctx.profileId, alex.ctx.profileId);
+      await alex.hub.sync();
+      await alex2.hub.sync();
+      ids.sort();
+      expect(alex.ctx.profileId, ids.first);
+      expect(alex2.ctx.profileId, ids.first);
 
       // KI über das Gateway: Vorschläge werden gegen die Profile geprüft.
       await alex.ai.setEnabled(true);

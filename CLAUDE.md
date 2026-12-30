@@ -30,7 +30,9 @@ Konzept: `project-docs/KONZEPT.md`.
   `pubspec.yaml` und `HUB_REF` in der CI gemeinsam anheben).
 - App-Name im Hub `mealprep`; Profile/Ernährung (`profiles`, `diets`) gehören
   der App `hub` (gemeinsam für alle Mai-Apps, Format § 9) — Feldnamen dort
-  nie eigenmächtig ändern.
+  nie eigenmächtig ändern. Unbekannte Felder bleiben erhalten (Spalte
+  `extra`); doppelte Profile einer Konto-ID: die kleinste ID gewinnt (gleiche
+  Regel wie Mai Household).
 - Jede lokale Änderung an geteilten Tabellen über `ctx.stamp()`
   (`updatedAt` hybride Uhr + `seq`) und `ctx.notifyChanged()`; Löschen nur als
   Grabstein (`deleted = true`). „Ungesendet“ = `updated_at > hub_pushed`.

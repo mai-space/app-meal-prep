@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../data/app_database.dart';
 
 /// Abbildung lokaler Tabellen auf Sammlungen im Mai Hub.
@@ -51,11 +53,40 @@ abstract final class HubMapping {
     return n == null ? null : 0xFF000000 | n;
   }
 
+  /// Felder, die diese App selbst kennt; alles andere landet in `extra`.
+  static const _known = {
+    'profiles': {
+      'name', 'short', 'color', 'avatar_blob', 'birth_year', 'user_id',
+      'managed_by', 'kind', 'eats_with_family', 'sort_order',
+    },
+    'diets': {'intolerances', 'allergies', 'diet', 'dislikes', 'notes'},
+  };
+
+  static Map<String, dynamic> _extra(Object? raw) {
+    if (raw is! String || raw.isEmpty) return {};
+    try {
+      final v = jsonDecode(raw);
+      return v is Map ? v.cast<String, dynamic>() : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// Unbekannte Felder (z. B. von Mai Household) als JSON behalten.
+  static String _keepUnknown(String table, Map<String, dynamic> d) {
+    final known = _known[table]!;
+    return jsonEncode({
+      for (final e in d.entries)
+        if (!known.contains(e.key)) e.key: e.value,
+    });
+  }
+
   /// Lokale Zeile (ohne Meta-Spalten) → Inhalt `d`.
   static Map<String, dynamic> toRemote(String table, Map<String, dynamic> row) {
     switch (table) {
       case 'profiles':
         return {
+          ..._extra(row['extra']),
           'name': row['name'],
           'short': row['short'],
           'color': _hex(row['color'] as int? ?? 0),
@@ -70,6 +101,7 @@ abstract final class HubMapping {
         };
       case 'diets':
         return {
+          ..._extra(row['extra']),
           'intolerances': _list(row['intolerances']),
           'allergies': _list(row['allergies']),
           'diet': row['diet'] ?? 'omnivore',
@@ -100,6 +132,7 @@ abstract final class HubMapping {
           if (d['eats_with_family'] is bool)
             'eats_with_family': d['eats_with_family'] == true ? 1 : 0,
           if (d['sort_order'] is int) 'sort_order': d['sort_order'],
+          'extra': _keepUnknown(table, d),
         };
       case 'diets':
         return {
@@ -108,6 +141,7 @@ abstract final class HubMapping {
           'diet': d['diet'] is String ? d['diet'] : 'omnivore',
           'dislikes': _list(d['dislikes']).join('\n'),
           'notes': d['notes'] is String ? d['notes'] : '',
+          'extra': _keepUnknown(table, d),
         };
       default:
         return {

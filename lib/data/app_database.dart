@@ -59,6 +59,10 @@ class Profiles extends Table with SyncColumns {
   BoolColumn get eatsWithFamily =>
       boolean().withDefault(const Constant(true))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  /// Unbekannte Felder aus dem Hub (andere Mai-Apps, neuere Versionen),
+  /// als JSON-Objekt; werden beim Hochladen unverändert mitgeschickt.
+  TextColumn get extra => text().withDefault(const Constant('{}'))();
 }
 
 /// Ernährung je Profil. ID = Profil-ID.
@@ -75,6 +79,10 @@ class Diets extends Table with SyncColumns {
   /// Mag nicht (frei, eine Angabe pro Zeile).
   TextColumn get dislikes => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// Unbekannte Felder aus dem Hub (andere Mai-Apps, neuere Versionen),
+  /// als JSON-Objekt; werden beim Hochladen unverändert mitgeschickt.
+  TextColumn get extra => text().withDefault(const Constant('{}'))();
 }
 
 // ---------------------------------------------------------------------------

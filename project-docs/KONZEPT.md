@@ -26,7 +26,7 @@ Einkaufsliste **gesammelt für alle, die mitessen**.
 | Feld | Bedeutung |
 |---|---|
 | Name, Kürzel, Farbe | Anzeige (Avatar) |
-| Art | Erwachsene·r, Kind, Gast, Haustier (Haustiere essen nie mit) |
+| Art | Erwachsene·r, Kind, Haustier (Haustiere essen nie mit) |
 | Isst mit | Standard für Familienplan und Portionen |
 | Allergien | 14 EU-Hauptallergene (Codes im Hub, `diet.dart`) |
 | Unverträglichkeiten | Laktose, Fruktose, Histamin, Gluten (Zöliakie) … |
@@ -35,7 +35,7 @@ Einkaufsliste **gesammelt für alle, die mitessen**.
 
 Profile (`profiles`) und Ernährungsangaben (`diets`) liegen im Hub in der
 App `hub` und damit für **alle Mai-Apps gemeinsam** (Format PROTOCOL § 9).
-Das eigene Profil ist über `userId` mit dem Hub-Konto verbunden; Kinder ohne
+Das eigene Profil ist über `user_id` mit dem Hub-Konto verbunden (mehrere Profile derselben Konto-ID: es bleibt die kleinste ID, wie in allen Mai-Apps); unbekannte Felder anderer Apps bleiben erhalten (`extra`); Kinder ohne
 Gerät werden von einem Elternteil verwaltet (`managedBy`).
 
 ### Verträglichkeit (`lib/domain/diet/`)
