@@ -464,7 +464,13 @@ class HubService {
   Future<void> _mergeOwnProfile() async {
     final db = ctx.db;
     final all = await (db.select(db.profiles)
-          ..where((t) => t.userId.isNotNull() & t.deleted.equals(false)))
+          // Das eigene Profil zählt auch, wenn ein anderes Gerät es schon
+          // zusammengeführt (gelöscht) hat — dann wechseln wir hierher mit.
+          ..where(
+            (t) =>
+                t.userId.isNotNull() &
+                (t.deleted.equals(false) | t.id.equals(ctx.profileId)),
+          ))
         .get();
     final byUser = <String, List<Profile>>{};
     for (final p in all) {
@@ -472,9 +478,12 @@ class HubService {
     }
     for (final group in byUser.values) {
       if (group.length < 2) continue;
-      group.sort((a, b) => a.id.compareTo(b.id));
-      for (final dup in group.skip(1)) {
-        await _mergeProfile(dup.id, group.first.id);
+      final live = group.where((p) => !p.deleted).toList()
+        ..sort((a, b) => a.id.compareTo(b.id));
+      if (live.isEmpty) continue;
+      final keep = live.first.id;
+      for (final dup in group) {
+        if (dup.id != keep) await _mergeProfile(dup.id, keep);
       }
     }
   }
@@ -482,15 +491,20 @@ class HubService {
   /// Profil [old] in [keepId] aufgehen lassen.
   Future<void> _mergeProfile(String old, String keepId) async {
     final db = ctx.db;
+    final gone = await (db.select(db.profiles)
+          ..where((t) => t.id.equals(old) & t.deleted.equals(true)))
+        .getSingleOrNull();
     await db.transaction(() async {
-      final s = ctx.stamp();
-      await (db.update(db.profiles)..where((t) => t.id.equals(old))).write(
-        ProfilesCompanion(
-          deleted: const Value(true),
-          updatedAt: Value(s.updatedAt),
-          seq: Value(s.seq),
-        ),
-      );
+      if (gone == null) {
+        final s = ctx.stamp();
+        await (db.update(db.profiles)..where((t) => t.id.equals(old))).write(
+          ProfilesCompanion(
+            deleted: const Value(true),
+            updatedAt: Value(s.updatedAt),
+            seq: Value(s.seq),
+          ),
+        );
+      }
       // Ernährung übernehmen, wenn das vorhandene Profil noch keine hat.
       final oldDiet = await (db.select(
         db.diets,
